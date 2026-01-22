@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Specialty Cocktails - Foodies</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="menu-container">
+        <!-- Menu Content -->
+        <div class="menu-content">
+            <!-- Header -->
+            <header class="menu-header">
+                <h1 class="menu-title-script">Valentine's</h1>
+                <h2 class="menu-title-serif">Specialty Cocktails</h2>
+                <div class="divider-line"></div>
+                <p class="menu-subhead">Sip the Love</p>
+            </header>
+
+            <!-- Drink List -->
+            <div class="drinks-list" id="drinksList" role="list">
+                <!-- Drinks will be dynamically inserted here -->
+            </div>
+
+            <!-- Footer -->
+            <footer class="menu-footer">
+                <p class="brand-text">Ea<span class="brand-icon">♥</span><span class="brand-spoon">🥄</span> foodies</p>
+                <p class="month-text">February</p>
+            </footer>
+        </div>
+
+        <!-- Print Button -->
+        <button class="print-btn" onclick="window.print()" aria-label="Print menu">Print Menu</button>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="drinkModal" role="dialog" aria-labelledby="modalTitle" aria-hidden="true">
+        <div class="modal-overlay" onclick="closeModal()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()" aria-label="Close modal">&times;</button>
+            <div class="modal-image-container">
+                <img id="modalImage" src="" alt="" class="modal-image">
+            </div>
+            <div class="modal-text">
+                <h3 id="modalTitle" class="modal-drink-name"></h3>
+                <div id="modalIngredients" class="modal-ingredients"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
