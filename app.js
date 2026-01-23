@@ -26,26 +26,26 @@ const MENU_ITEMS = [
         name: "CHERRY ON TOP",
         icon: "🍒",
         lines: ["Vanilla Bourbon, Cherry Simple, Fresh Sour,", "Egg White Foam"],
-        image: getImagePath("cherry-on-top.jpg")
+        imageFile: "cherry-on-top.jpg"
     },
     {
         name: "SMOKEY EYES",
         icon: "💨",
         lines: ["Blanco Tequila, Mezcal, Fresh Grapefruit Juice,", "Rosemary Simple, Fresh Lime"],
-        image: getImagePath("smokey-eyes.jpg")
+        imageFile: "smokey-eyes.jpg"
     },
     {
         name: "ANGGY'S",
         subtitle: "STRAWBERRY MILKSHAKE",
         icon: "🍓",
         lines: ["Strawberry Purée, Strawberry Baileys,", "Vodka, Orgeat, Cream Drizzle"],
-        image: getImagePath("anggys-strawberry-milkshake.jpg")
+        imageFile: "anggys-strawberry-milkshake.jpg"
     },
     {
         name: "MOCKTAIL — BEATING HEART",
         icon: "♥",
         lines: ["Pomegranate Juice, Fresh Lemon, Rosemary Simple,", "NA Sparkling Wine"],
-        image: getImagePath("mocktail-beating-heart.jpg")
+        imageFile: "mocktail-beating-heart.jpg"
     }
 ];
 
@@ -140,19 +140,32 @@ function openModal(drink, triggerElement) {
         modalTitle.textContent += ` ${drink.subtitle}`;
     }
     
-    // Set image with cache-busting to avoid cached 404s
+    // Set image - calculate path fresh when modal opens
     const imageContainer = modalImage.parentElement;
     imageContainer.classList.remove('no-image');
     
-    // Build full URL and add cache-busting parameter
-    let imageUrl = drink.image;
-    if (imageUrl.startsWith('/')) {
-        // For GitHub Pages, use full URL
-        imageUrl = window.location.origin + imageUrl;
+    // Get the image path dynamically (recalculate each time)
+    const imagePath = getImagePath(drink.imageFile);
+    
+    // Build full URL
+    let imageUrl = imagePath;
+    if (imagePath.startsWith('/')) {
+        // For absolute paths (GitHub Pages), use full URL
+        imageUrl = window.location.origin + imagePath;
+    } else if (!imagePath.startsWith('http')) {
+        // For relative paths, make them relative to current location
+        const baseUrl = window.location.href.substring(0, window.location.href.lastIndexOf('/') + 1);
+        imageUrl = baseUrl + imagePath.replace('./', '');
     }
-    // Add cache-busting timestamp to force fresh load
-    const separator = imageUrl.includes('?') ? '&' : '?';
-    imageUrl = imageUrl + separator + '_t=' + Date.now();
+    
+    // Log for debugging
+    console.log('Loading image:', {
+        filename: drink.imageFile,
+        path: imagePath,
+        fullUrl: imageUrl,
+        origin: window.location.origin,
+        pathname: window.location.pathname
+    });
     
     modalImage.src = imageUrl;
     modalImage.alt = drink.name;
@@ -160,19 +173,20 @@ function openModal(drink, triggerElement) {
     
     // Handle missing image
     modalImage.onerror = function() {
-        console.warn('Image failed to load:', imageUrl);
-        // Try without cache-busting in case that's the issue
-        const baseUrl = drink.image.startsWith('/') 
-            ? window.location.origin + drink.image 
-            : drink.image;
-        console.warn('Retrying without cache-busting:', baseUrl);
-        this.src = baseUrl;
+        console.error('Image failed to load:', imageUrl);
+        // Try with cache-busting
+        const retryUrl = imageUrl + (imageUrl.includes('?') ? '&' : '?') + '_cb=' + Date.now();
+        console.warn('Retrying with cache-busting:', retryUrl);
+        this.src = retryUrl;
         
         // If that also fails, try placeholder
         this.onerror = function() {
             console.warn('Retry failed, trying placeholder...');
             const placeholderPath = getImagePath("placeholder.svg");
-            this.src = placeholderPath;
+            const placeholderUrl = placeholderPath.startsWith('/')
+                ? window.location.origin + placeholderPath
+                : placeholderPath;
+            this.src = placeholderUrl;
             this.onerror = function() {
                 // If placeholder also fails, show emoji fallback
                 console.warn('Placeholder also failed, showing emoji fallback');
