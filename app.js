@@ -1,6 +1,7 @@
 // Menu Data - Exact copy from PDF
 // Helper function to get correct image path for GitHub Pages
 const getImagePath = (filename) => {
+    // Use a function that runs when called, not when the script loads
     const path = window.location.pathname;
     const hostname = window.location.hostname;
     
@@ -10,20 +11,14 @@ const getImagePath = (filename) => {
         const pathParts = path.split('/').filter(p => p);
         if (pathParts.length > 0) {
             const repoName = pathParts[0];
-            const imagePath = `/${repoName}/images/${filename}`;
-            console.log('GitHub Pages path detected:', { path, repoName, imagePath });
-            return imagePath;
+            return `/${repoName}/images/${filename}`;
         }
-        // Fallback: if path is just /, try the known repo name
-        const fallbackPath = `/foodies-valentine-menu/images/${filename}`;
-        console.log('Using fallback path:', fallbackPath);
-        return fallbackPath;
+        // Fallback: if path is just /, use the known repo name
+        return `/foodies-valentine-menu/images/${filename}`;
     }
     
     // For local development
-    const localPath = `./images/${filename}`;
-    console.log('Local development path:', localPath);
-    return localPath;
+    return `./images/${filename}`;
 };
 
 const MENU_ITEMS = [
@@ -154,12 +149,12 @@ function openModal(drink, triggerElement) {
     
     // Handle missing image
     modalImage.onerror = function() {
-        console.log('Image failed to load:', drink.image);
+        console.warn('Image failed to load:', drink.image, 'Trying placeholder...');
         const placeholderPath = getImagePath("placeholder.svg");
         this.src = placeholderPath;
         this.onerror = function() {
             // If placeholder also fails, show emoji fallback
-            console.log('Placeholder also failed');
+            console.warn('Placeholder also failed, showing emoji fallback');
             this.style.display = 'none';
             imageContainer.classList.add('no-image');
         };
@@ -167,7 +162,6 @@ function openModal(drink, triggerElement) {
     
     // Check if image loads successfully
     modalImage.onload = function() {
-        console.log('Image loaded successfully:', drink.image);
         imageContainer.classList.remove('no-image');
     };
     
