@@ -140,23 +140,45 @@ function openModal(drink, triggerElement) {
         modalTitle.textContent += ` ${drink.subtitle}`;
     }
     
-    // Set image
+    // Set image with cache-busting to avoid cached 404s
     const imageContainer = modalImage.parentElement;
     imageContainer.classList.remove('no-image');
-    modalImage.src = drink.image;
+    
+    // Build full URL and add cache-busting parameter
+    let imageUrl = drink.image;
+    if (imageUrl.startsWith('/')) {
+        // For GitHub Pages, use full URL
+        imageUrl = window.location.origin + imageUrl;
+    }
+    // Add cache-busting timestamp to force fresh load
+    const separator = imageUrl.includes('?') ? '&' : '?';
+    imageUrl = imageUrl + separator + '_t=' + Date.now();
+    
+    modalImage.src = imageUrl;
     modalImage.alt = drink.name;
     modalImage.style.display = 'block';
     
     // Handle missing image
     modalImage.onerror = function() {
-        console.warn('Image failed to load:', drink.image, 'Trying placeholder...');
-        const placeholderPath = getImagePath("placeholder.svg");
-        this.src = placeholderPath;
+        console.warn('Image failed to load:', imageUrl);
+        // Try without cache-busting in case that's the issue
+        const baseUrl = drink.image.startsWith('/') 
+            ? window.location.origin + drink.image 
+            : drink.image;
+        console.warn('Retrying without cache-busting:', baseUrl);
+        this.src = baseUrl;
+        
+        // If that also fails, try placeholder
         this.onerror = function() {
-            // If placeholder also fails, show emoji fallback
-            console.warn('Placeholder also failed, showing emoji fallback');
-            this.style.display = 'none';
-            imageContainer.classList.add('no-image');
+            console.warn('Retry failed, trying placeholder...');
+            const placeholderPath = getImagePath("placeholder.svg");
+            this.src = placeholderPath;
+            this.onerror = function() {
+                // If placeholder also fails, show emoji fallback
+                console.warn('Placeholder also failed, showing emoji fallback');
+                this.style.display = 'none';
+                imageContainer.classList.add('no-image');
+            };
         };
     };
     
