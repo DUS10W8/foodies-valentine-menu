@@ -2,10 +2,20 @@
 // Helper function to get correct image path for GitHub Pages
 const getImagePath = (filename) => {
     const path = window.location.pathname;
-    // If on GitHub Pages with repo name in path
-    if (path.includes('/foodies-valentine-menu')) {
+    const hostname = window.location.hostname;
+    
+    // If on GitHub Pages (github.io domain)
+    if (hostname.includes('github.io')) {
+        // Extract repo name from pathname (e.g., /foodies-valentine-menu/ or /foodies-valentine-menu)
+        const pathParts = path.split('/').filter(p => p);
+        if (pathParts.length > 0) {
+            const repoName = pathParts[0];
+            return `/${repoName}/images/${filename}`;
+        }
+        // Fallback: if path is just /, try the known repo name
         return `/foodies-valentine-menu/images/${filename}`;
     }
+    
     // For local development
     return `./images/${filename}`;
 };
