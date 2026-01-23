@@ -1,29 +1,40 @@
 // Menu Data - Exact copy from PDF
+// Helper function to get correct image path for GitHub Pages
+const getImagePath = (filename) => {
+    const path = window.location.pathname;
+    // If on GitHub Pages with repo name in path
+    if (path.includes('/foodies-valentine-menu')) {
+        return `/foodies-valentine-menu/images/${filename}`;
+    }
+    // For local development
+    return `./images/${filename}`;
+};
+
 const MENU_ITEMS = [
     {
         name: "CHERRY ON TOP",
         icon: "🍒",
         lines: ["Vanilla Bourbon, Cherry Simple, Fresh Sour,", "Egg White Foam"],
-        image: "./images/cherry-on-top.jpg"
+        image: getImagePath("cherry-on-top.jpg")
     },
     {
         name: "SMOKEY EYES",
         icon: "💨",
         lines: ["Blanco Tequila, Mezcal, Fresh Grapefruit Juice,", "Rosemary Simple, Fresh Lime"],
-        image: "./images/smokey-eyes.jpg"
+        image: getImagePath("smokey-eyes.jpg")
     },
     {
         name: "ANGGY'S",
         subtitle: "STRAWBERRY MILKSHAKE",
         icon: "🍓",
         lines: ["Strawberry Purée, Strawberry Baileys,", "Vodka, Orgeat, Cream Drizzle"],
-        image: "./images/anggys-strawberry-milkshake.jpg"
+        image: getImagePath("anggys-strawberry-milkshake.jpg")
     },
     {
         name: "MOCKTAIL — BEATING HEART",
         icon: "♥",
         lines: ["Pomegranate Juice, Fresh Lemon, Rosemary Simple,", "NA Sparkling Wine"],
-        image: "./images/mocktail-beating-heart.jpg"
+        image: getImagePath("mocktail-beating-heart.jpg")
     }
 ];
 
@@ -127,9 +138,12 @@ function openModal(drink, triggerElement) {
     
     // Handle missing image
     modalImage.onerror = function() {
-        this.src = './images/placeholder.svg';
+        console.log('Image failed to load:', drink.image);
+        const placeholderPath = getImagePath("placeholder.svg");
+        this.src = placeholderPath;
         this.onerror = function() {
             // If placeholder also fails, show emoji fallback
+            console.log('Placeholder also failed');
             this.style.display = 'none';
             imageContainer.classList.add('no-image');
         };
@@ -137,6 +151,7 @@ function openModal(drink, triggerElement) {
     
     // Check if image loads successfully
     modalImage.onload = function() {
+        console.log('Image loaded successfully:', drink.image);
         imageContainer.classList.remove('no-image');
     };
     
