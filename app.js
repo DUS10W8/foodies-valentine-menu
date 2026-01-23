@@ -10,14 +10,20 @@ const getImagePath = (filename) => {
         const pathParts = path.split('/').filter(p => p);
         if (pathParts.length > 0) {
             const repoName = pathParts[0];
-            return `/${repoName}/images/${filename}`;
+            const imagePath = `/${repoName}/images/${filename}`;
+            console.log('GitHub Pages path detected:', { path, repoName, imagePath });
+            return imagePath;
         }
         // Fallback: if path is just /, try the known repo name
-        return `/foodies-valentine-menu/images/${filename}`;
+        const fallbackPath = `/foodies-valentine-menu/images/${filename}`;
+        console.log('Using fallback path:', fallbackPath);
+        return fallbackPath;
     }
     
     // For local development
-    return `./images/${filename}`;
+    const localPath = `./images/${filename}`;
+    console.log('Local development path:', localPath);
+    return localPath;
 };
 
 const MENU_ITEMS = [
