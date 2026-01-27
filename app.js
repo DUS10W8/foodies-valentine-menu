@@ -26,13 +26,13 @@ const MENU_ITEMS = [
         name: "CHERRY ON TOP",
         icon: "🍒",
         lines: ["Vanilla Bourbon, Cherry Simple, Fresh Sour,", "Egg White Foam"],
-        imageFile: "cherry-on-top.jpg"
+        imageFile: "cherry-on-top.png"
     },
     {
         name: "SMOKEY EYES",
         icon: "💨",
         lines: ["Blanco Tequila, Mezcal, Fresh Grapefruit Juice,", "Rosemary Simple, Fresh Lime"],
-        imageFile: "smokey-eyes.jpg"
+        imageFile: "smokey-eyes.png"
     },
     {
         name: "ANGGY'S",
@@ -45,7 +45,7 @@ const MENU_ITEMS = [
         name: "MOCKTAIL — BEATING HEART",
         icon: "♥",
         lines: ["Pomegranate Juice, Fresh Lemon, Rosemary Simple,", "NA Sparkling Wine"],
-        imageFile: "mocktail-beating-heart.jpg"
+        imageFile: "beating-hard.png"
     }
 ];
 

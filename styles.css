@@ -340,7 +340,7 @@ body::after {
 
 .modal-image-container {
     width: 100%;
-    height: 250px;
+    height: 380px;
     overflow: hidden;
     border-radius: 12px 12px 0 0;
     background: var(--blush-pink);
@@ -477,7 +477,7 @@ body::after {
     }
 
     .modal-image-container {
-        height: 200px;
+        height: 320px;
     }
 }
 
